@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이건희 | Geonhee Lee · 가천대학교 스마트시티학과</title>
+<meta name="description" content="가천대학교 스마트시티학과 연구교수 이건희의 최적화 알고리즘 연구, 논문 및 소프트웨어. Geonhee Lee, Research Professor, Department of Smart City, Gachon University. Harmony Search, Excel-HSL and HS-Solver.">
+<meta name="author" content="Geonhee Lee">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23174276'/%3E%3Ctext x='4' y='25' fill='white' font-size='26' font-family='Georgia'%3EG%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#fff;--ink:#142943;--body:#344356;--muted:#58697c;--link:#1857a0;--rule:#dfe5ed;--line:#c6d0dc;--soft:#f2f7fc;--serif:Georgia,'Times New Roman',serif;--offset:98px;color-scheme:light;scroll-padding-top:var(--offset)}
+:root.dark{--bg:#101b28;--ink:#eef5ff;--body:#cfdaea;--muted:#aabbcf;--link:#8bc0ff;--rule:#2a3e55;--line:#425973;--soft:#1a2e46;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--body);font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Arial,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+p,h1,h2,h3,h4{margin:0}
+a,button,select,input{font:inherit;color:inherit;background:none;border:0;text-decoration:none;padding:0}
+button,select,a{cursor:pointer}
+button,a,select{transition:color .15s}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+.icon{display:inline-block;width:17px;height:17px;flex-shrink:0;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.8;fill:none;vertical-align:middle}
+.wrap{width:min(1100px,89%);margin:0 auto}
+header{position:sticky;top:0;background:var(--bg);border-top:3px solid #193f70;border-bottom:1px solid var(--rule);z-index:2}
+.bar,.brand,nav,.prefs,.heading,.filters,.tabs,.options,.options label,.options button,.query,footer,footer a,.resources a,.resources button,.actions,.actions a,.actions button{display:flex;align-items:center}
+.bar{height:74px}
+.brand{gap:11px;color:var(--ink);font:700 25px var(--serif);letter-spacing:-.8px}
+.brand svg{width:40px;color:var(--link)}
+nav{margin-left:auto;gap:34px;font-size:15px;height:100%;font-weight:600}
+nav a{display:grid;align-items:center;height:100%;position:relative}
+nav a.active,button:hover,a:hover,.prefs button[aria-pressed=true]{color:var(--link)}
+nav .active:after{content:"";position:absolute;bottom:-1px;width:100%;height:2px;background:currentColor}
+.prefs{margin-left:32px;padding-left:25px;border-left:1px solid var(--rule);gap:6px;font-size:13px;font-weight:700;color:var(--muted)}
+.prefs span{color:var(--line);font-weight:400}
+.prefs button{min-height:30px;min-width:24px}
+#theme{margin-left:12px;color:var(--ink)}
+#theme svg{width:20px;height:20px}
+main.wrap{display:grid;grid-template-columns:23% minmax(0,1fr);gap:7%;margin-top:54px;align-items:start}
+aside{position:sticky;top:calc(var(--offset) + 16px)}
+.graphic{background:var(--soft);border-radius:5px;overflow:hidden}
+canvas{width:100%;display:block}
+h1,h2,h3,h4{color:var(--ink);font-weight:700;line-height:1.3}
+h1{margin:23px 0 3px;font-size:34px;letter-spacing:-1.5px}
+#altname{font:normal 22px/1.4 var(--serif);color:var(--muted)}
+html[lang=en] h1,html[lang=en] h2{font-family:var(--serif);letter-spacing:-.7px}
+html[lang=en] #altname{font-family:inherit;font-size:18px}
+.role{font-weight:650;margin:19px 0 2px}
+.aff,.role{font-size:15px;line-height:1.7}
+.resources{margin-top:21px;padding:16px 0;border-top:1px solid var(--rule);color:var(--muted);font-size:14px}
+.resources a,.resources button{gap:9px;min-height:35px}
+.resources a{color:var(--link);font-variant-numeric:tabular-nums}
+.resources a:hover,.actions a:hover,.actions button:hover,footer a:hover{text-decoration:underline;text-underline-offset:4px}
+.idmark{display:grid;place-items:center;font:700 12px Arial;letter-spacing:-.4px;width:18px;height:18px;color:white;background:#83af20;border-radius:50%}
+h2{font-size:27px;letter-spacing:-1px}
+html[lang=en] h2{font-size:31px}
+#about p,.tool p{margin-top:14px;line-height:1.94;letter-spacing:-.2px;text-wrap:pretty}
+#background,#publications,#software{margin-top:39px}
+#background ol{padding:0;list-style:none;margin:17px 0 0}
+#background li{display:grid;grid-template-columns:169px 1fr;align-items:baseline;position:relative;font-size:15px;line-height:1.55}
+#background li:not(:last-child){padding-bottom:13px}
+#background li:not(:last-child)::before{content:'';position:absolute;top:11px;bottom:-11px;left:4px;border-left:1px solid var(--line)}
+#background .period{padding-left:23px;color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#background .period::before{content:'';position:absolute;left:0;top:7px;width:7px;height:7px;border:1px solid var(--link);background:var(--bg);border-radius:50%}
+#background li:first-child .period{color:var(--link);font-weight:600}
+#background li:first-child .period::before{background:var(--link)}
+#background li div{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 14px}
+#background li div span{color:var(--muted);font-size:14px}
+.heading,.filters,footer{justify-content:space-between}
+.query{border:1px solid var(--line);border-radius:5px;gap:8px;padding:0 11px;height:37px;color:var(--muted)}
+.query:focus-within{border-color:var(--link);box-shadow:0 0 0 2px var(--soft)}
+.query input{width:154px;font-size:14px;outline:0;color:var(--body)}
+.query input::placeholder{color:var(--muted)}
+.filters{margin-top:15px;border-bottom:1px solid var(--line);gap:12px;color:var(--muted)}
+.tabs{gap:28px;font-size:15px;font-weight:600}
+.tabs button{padding:11px 0 13px;position:relative}
+.tabs button[aria-pressed=true]{color:var(--link)}
+.tabs button[aria-pressed=true]:after{content:'';position:absolute;height:2px;background:currentColor;bottom:-1px;left:0;right:0}
+small{font:500 13px Arial;margin-left:2px}
+.options{gap:18px;font-size:14px}
+.options label{position:relative}
+.options select{appearance:none;padding:6px 21px 6px 0;min-width:82px}
+.options label .icon{position:absolute;right:0;pointer-events:none;width:15px}
+.options button{gap:6px;min-height:36px}
+.options button.asc svg{transform:scaleY(-1)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.yearblock{display:grid;grid-template-columns:86px minmax(0,1fr);border-bottom:1px solid var(--line);align-items:start}
+.yearblock h3{color:var(--link);font:normal 25px/1.15 var(--serif);padding-top:24px;font-variant-numeric:lining-nums}
+article,.tool{padding:23px 0 22px}
+article+article,.tool+.tool{border-top:1px solid var(--rule)}
+h4,.tool h3{font:700 21px/1.35 var(--serif);letter-spacing:-.22px;text-wrap:pretty}
+h4[lang=ko]{font-family:inherit;font-size:18px;line-height:1.55;letter-spacing:-.5px}
+.authors,.line,.translation{font-size:14.5px;margin-top:7px;line-height:1.6}
+strong{color:var(--ink)}
+.line{margin-top:2px;color:var(--muted)}
+.line span{margin-left:4px;font-size:14px}
+cite[lang=en]{font:italic 16px/1.5 var(--serif)}
+cite[lang=ko]{font-style:normal}
+.translation{color:var(--muted)}
+html[lang=ko] .translation{display:none}
+.actions{margin-top:10px;gap:20px;font-size:13px;font-weight:600;color:var(--link)}
+.actions button,.actions a{gap:4px;min-height:24px}
+.actions svg{width:15px;height:15px}
+.actions button{color:var(--muted);font-weight:500;gap:6px}
+.actions button:hover{color:var(--link)}
+#empty{padding:50px 0;text-align:center;border-bottom:1px solid var(--rule)}
+#empty button{margin-top:15px;color:var(--link)}
+#software h2{padding-bottom:15px;border-bottom:1px solid var(--line)}
+.tool h3{font-size:23px}
+.tool p{margin-top:7px;font-size:15px}
+footer.wrap{margin-top:55px;padding:26px 0 40px;border-top:1px solid var(--rule);font-size:14px;color:var(--muted)}
+footer a{gap:6px}
+dialog{width:min(480px,90%);padding:24px;border:1px solid var(--line);background:var(--bg);border-radius:8px;color:var(--body)}
+dialog::backdrop{background:#10213460}
+textarea{padding:12px;width:100%;resize:vertical;font:15px/1.55 inherit;font-family:inherit;font-size:15px;line-height:1.55;margin:16px 0;border:1px solid var(--line);border-radius:4px;background:var(--soft);color:inherit}
+dialog div{text-align:right}
+dialog button{padding:6px 16px;border-radius:5px}
+#copytext{background:var(--link);color:var(--bg)}
+@media(max-width:1000px){
+.wrap{width:92%}main.wrap{grid-template-columns:24% minmax(0,1fr);gap:5%}
+.yearblock{grid-template-columns:68px minmax(0,1fr)}.resources{font-size:13px}.resources a{gap:5px}.tabs{gap:18px}
+}
+@media(max-width:800px),(max-height:750px){aside{position:static}}
+@media(max-width:800px){
+:root{--offset:122px}
+.wrap{width:min(90%,650px)}
+.bar{height:auto;flex-wrap:wrap;padding-top:12px}.brand{font-size:22px}.brand svg{width:34px}
+.prefs{margin-left:auto;border:0;padding-left:0;font-size:12px;gap:3px}
+nav{order:3;flex-basis:100%;margin-top:7px;height:43px;gap:28px;font-size:14px}
+main.wrap{display:block;margin-top:28px}
+aside{display:grid;grid-template-columns:35% 1fr;gap:19px;align-items:center;margin-bottom:25px}
+.resources{grid-column:1/-1;margin:0;border-top:0;padding:0 0 12px;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 12px}
+.graphic{aspect-ratio:1.04;display:flex;align-items:center}.graphic canvas{height:100%;object-fit:cover}
+h1{margin-top:0;font-size:28px}html[lang=en] h1{font-size:26px}
+#altname{font-size:19px}.role{margin-top:10px}.role,.aff{font-size:14px;line-height:1.55}
+h2{font-size:23px}html[lang=en] h2{font-size:26px}
+#about p,.tool p{margin-top:10px;font-size:15px;line-height:1.85}
+#background,#publications,#software{margin-top:32px}
+}
+@media(max-width:590px){
+#background li{grid-template-columns:1fr;padding-left:21px}
+#background .period{padding:0;font-size:13px;margin-bottom:2px}
+#background li div{gap:0 9px}
+#background li div span{font-size:13px}
+#background ol{margin-top:13px}
+.yearblock{display:block}.yearblock h3{font-size:22px;padding-top:20px}
+.filters{flex-direction:column-reverse;align-items:stretch;gap:3px;margin-top:9px}
+.options{justify-content:flex-end;font-size:13px;gap:16px}.options select{min-width:0}
+#publications{position:relative}.heading{padding-bottom:0}.query{position:absolute;right:0;top:42px}
+.options{justify-content:flex-start;gap:12px}.filters{margin-top:11px;gap:9px}
+.tabs{gap:22px;font-size:14px}.tabs button{padding:5px 0 10px}.tabs small{font-size:12px}
+.query input{width:109px;font-size:16px}.query input::placeholder{font-size:13px}.query{height:34px;padding:0 8px}
+article,.tool{padding:18px 0}article:first-child{padding-top:10px}
+h4{font-size:19px}.authors,.line{font-size:14px}.resources{justify-content:space-between;gap:4px}
+.actions a,.actions button{min-height:32px}.actions{margin-top:7px}
+}
+@media(max-width:380px){.brand{font-size:19px;gap:6px}.brand svg{width:28px}#theme{margin-left:4px}.tabs{gap:12px}.query input{width:82px}.resources{font-size:12px}aside{gap:12px}.resources a[target] svg:last-child{display:none}.resources button{gap:5px}}
+@media(max-width:355px){.query{position:static}.options{justify-content:flex-end}.tabs{gap:10px}.tabs button{font-size:13px}.tabs small{margin:0}.query input{width:91px}}
+@media print{
+:root,:root.dark{--bg:white;--ink:#102338;--body:#1e2935;--muted:#364659;--link:#194a7e;--rule:#c5d1de;--line:#adbbcc;color-scheme:light}
+header,footer.wrap,.filters,.query,.graphic,.resources button,.actions button,dialog,.icon,#empty{display:none}
+main.wrap,aside,.resources{display:block;width:100%;position:static;margin:0;padding:0}
+.role,.aff,#altname,h1{display:inline-block;margin:0 8px 0 0}.resources{border:0}
+#about,#background,#publications,#software{margin-top:15px}
+#background{break-inside:avoid}
+#background ol{margin-top:6px}
+#background li{grid-template-columns:145px 1fr;padding:0;font-size:10pt}
+#background .period,#background li div span{padding:0;font-size:10pt}
+#background li:not(:last-child){padding-bottom:4px}
+#background .period::before,#background li::before{display:none}
+.resources a{display:inline-flex;margin-right:14px;min-height:22px;font-size:10pt}
+#about p,.tool p,.authors,.line,.line span,cite[lang=en],.translation{font-size:10pt;margin-top:3px;line-height:1.4}
+h2,html[lang=en] h2{font-size:16pt}h4,h4[lang=ko],.tool h3{font-size:12pt}
+.yearblock{display:block}.yearblock h3{font-size:13pt;padding-top:8px}
+article,.tool{break-inside:avoid;padding:9px 0}.actions{margin:0;font-size:9pt}
+.actions a{min-height:auto}.actions a[href*="doi.org"]::after{content:attr(href)}
+h2,h3{break-after:avoid}
+}
+
+</style>
+</head>
+<body id="top">
+<svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="ext" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9.1 9.1 0 1 0 10 10Z"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15.4 15.4 5.4 5.4"/></symbol>
+<symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="sort" viewBox="0 0 24 24"><path d="M4 5h10M4 11h7M4 17h4M18 4v16m-4-4 4 4 4-4"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M12 21V4m-7 7 7-7 7 7"/></symbol>
+<symbol id="print" viewBox="0 0 24 24"><path d="M6 9V3h12v6m-12 9H3V9h18v9h-3M6 14h12v7H6zm11-2h1"/></symbol>
+</svg>
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="#top" lang="en"><svg viewBox="0 0 50 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M2 30C14 30 15 4 26 4s9 26 22 26M2 33C17 33 18 11 28 11s8 22 20 22M2 36C20 36 22 18 30 18s8 18 18 18"/></svg>Geonhee Lee</a>
+  <nav>
+   <a href="#about" class="active" data-en="About">소개</a>
+   <a href="#publications" data-en="Publications">연구 논문</a>
+   <a href="#software" data-en="Software">소프트웨어</a>
+  </nav>
+  <div class="prefs">
+   <button id="ko" lang="ko" aria-label="한국어" aria-pressed="true">KO</button><span>/</span><button id="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+   <button id="theme" aria-label="다크 모드"><svg class="icon"><use href="#moon"/></svg></button>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <aside>
+  <div class="graphic"><canvas width="1000" height="800" aria-hidden="true"></canvas></div>
+  <div class="identity">
+   <h1 data-en="Geonhee Lee">이건희</h1>
+   <p id="altname" data-en="이건희">Geonhee Lee</p>
+   <p class="role" data-en="Research Professor">연구교수</p>
+   <p class="aff" data-en="Department of Smart City">가천대학교</p>
+   <p class="aff" data-en="Gachon University">스마트시티학과</p>
+  </div>
+  <div class="resources">
+   <a href="mailto:ie1hee@gachon.ac.kr"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>ie1hee@gachon.ac.kr</a>
+   <a href="https://github.com/ghlee490" target="_blank" rel="noopener noreferrer" aria-label="GitHub ghlee490"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>ghlee490<svg class="icon"><use href="#ext"/></svg></a>
+   <a href="https://orcid.org/0000-0001-5398-606X" target="_blank" rel="noopener noreferrer" aria-label="ORCID 0000-0001-5398-606X"><b class="idmark">iD</b>0000-0001-5398-606X<svg class="icon"><use href="#ext"/></svg></a>
+   <button id="printProfile"><svg class="icon"><use href="#print"/></svg><span data-en="Print / Save as PDF">인쇄 및 PDF 저장</span></button>
+  </div>
+ </aside>
+ <div class="content">
+  <section id="about">
+   <h2 data-en="About">연구 소개</h2>
+   <p data-en="I study optimization algorithms, particularly Harmony Search. My work explores how the search range and parameter settings affect performance. I apply these methods to track the maximum power point of solar panels and solve nonogram puzzles.">하모니 서치(Harmony Search)를 중심으로 최적화 알고리즘을 연구합니다. 탐색 범위와 매개변수 설정이 알고리즘의 성능에 미치는 영향을 분석하고, 하모니 서치를 태양광 발전 시스템의 최대 전력점 추적과 노노그램 퍼즐 풀이에 적용합니다.</p>
+  </section>
+  <section id="background">
+   <h2 data-en="Experience and education">경력 및 학력</h2>
+   <ol>
+    <li><span class="period"><time datetime="2026-09">2026.09</time> – <span data-en="Present">현재</span></span><div><strong data-en="Research Professor">연구교수</strong><span data-en="Department of Smart City, Gachon University">가천대학교 스마트시티학과</span></div></li>
+    <li><span class="period"><time datetime="2023-03-02">2023.03</time> – <time datetime="2026-08-20">2026.08</time></span><div><strong data-en="Doctorate in Smart City Convergence">스마트시티융합 박사</strong><span data-en="Gachon University">가천대학교</span></div></li>
+    <li><span class="period"><time datetime="2021-03-02">2021.03</time> – <time datetime="2023-02-23">2023.02</time></span><div><strong data-en="Master’s in Energy IT">에너지IT 석사</strong><span data-en="Gachon University">가천대학교</span></div></li>
+    <li><span class="period"><time datetime="2014-03-03">2014.03</time> – <time datetime="2021-02-22">2021.02</time></span><div><strong data-en="Bachelor’s in Electronic Engineering">전자공학 학사</strong><span data-en="Gachon University">가천대학교</span></div></li>
+   </ol>
+  </section>
+  <section id="publications">
+   <div class="heading">
+    <h2 data-en="Publications">연구 논문</h2>
+    <label class="query"><svg class="icon"><use href="#search"/></svg><input type="search" id="query" placeholder="논문 검색" aria-label="논문 검색" autocomplete="off"></label>
+   </div>
+   <div class="filters">
+    <div class="tabs">
+     <button data-kind="all" aria-pressed="true"><span data-en="All">전체</span> <small></small></button>
+     <button data-kind="journal" aria-pressed="false"><span data-en="Journals">저널</span> <small></small></button>
+     <button data-kind="conference" aria-pressed="false"><span data-en="Conferences">학술대회</span> <small></small></button>
+    </div>
+    <div class="options">
+     <label><select id="year" aria-label="발행 연도"><option value="" data-en="All years">전체 연도</option></select><svg class="icon"><use href="#chev"/></svg></label>
+     <button id="order"><svg class="icon"><use href="#sort"/></svg><span>최신순</span></button>
+    </div>
+   </div>
+   <p id="status" role="status" class="sr"></p>
+   <!-- 논문을 추가할 때 아래 article 블록 하나를 복사해 제목, 저자, 학술지, 연도와 링크를 수정하세요. -->
+   <div id="papers">
+<article data-year="2026" data-kind="journal">
+  <h4 lang="en">Excel-HSL: An Excel-Based Harmony Search Language for Easy Optimization Problem Solving</h4>
+  <p class="authors" lang="en"><strong>G Lee</strong>, ZW Geem</p>
+  <p class="line"><cite lang="en">SoftwareX</cite> <span>34, 102679</span></p>
+  <div class="actions"><a href="https://doi.org/10.1016/j.softx.2026.102679" target="_blank" rel="noopener noreferrer">DOI</a></div>
+</article>
+
+<article data-year="2026" data-kind="journal">
+  <h4 lang="en">Development of an energy router for DC nanogrid-based building applications</h4>
+  <p class="authors" lang="en"><strong>G Lee</strong>, S Choi, S Park, J Hong, J Won</p>
+  <p class="line"><cite lang="en">Scientific Reports</cite> <span>16, 23285</span></p>
+  <div class="actions"><a href="https://doi.org/10.1038/s41598-026-54044-8" target="_blank" rel="noopener noreferrer">DOI</a></div>
+</article>
+
+<article data-year="2026" data-kind="journal">
+  <h4 lang="en">Fuzzy Multiple Moderation and Moderated-Mediation Analysis Based on L₁ and L₂ Metrics with Evolutionary Algorithms and Neural-Networks</h4>
+  <p class="authors" lang="en">KJ Shin, BS Kim, ZW Geem, <strong>GH Lee</strong>, SW Baik, HY Jin</p>
+  <p class="line"><cite lang="en">International Journal of Fuzzy Systems</cite> <span>28, 3403–3429</span></p>
+  <div class="actions"><a href="https://doi.org/10.1007/s40815-025-02145-3" target="_blank" rel="noopener noreferrer">DOI</a></div>
+</article>
+
+<article data-year="2026" data-kind="journal">
+  <h4 lang="en">Bootstrapping for Fuzzy Mediation and Moderated-Mediation Analysis using Fuzzy Lease Squares Estimation (FLSE) and Fuzzy Least Absolute Deviations (FLAD) with Evolutionary Algorithms</h4>
+  <p class="authors" lang="en">DJ Kang, HG Kang, ZW Geem, <strong>GH Lee</strong>, SW Baik, JH Yoon</p>
+  <p class="line"><cite lang="en">Soft Computing</cite> <span>30, 5025–5045</span></p>
+  <div class="actions"><a href="https://doi.org/10.1007/s00500-025-10793-8" target="_blank" rel="noopener noreferrer">DOI</a></div>
+</article>
+
+<article data-year="2025" data-kind="journal">
+  <h4 lang="en">Empirical Analysis of the Impact of Two Key Parameters of the Harmony Search Algorithm on Performance</h4>
+  <p class="authors" lang="en"><strong>G Lee</strong>, ZW Geem</p>
+  <p class="line"><cite lang="en">Mathematics</cite> <span>13(20), 3248</span></p>
+  <div class="actions"><a href="https://doi.org/10.3390/math13203248" target="_blank" rel="noopener noreferrer">DOI</a></div>
+</article>
+
+<article data-year="2025" data-kind="journal">
+  <h4 lang="en">Harmony search algorithm with two problem-specific operators for solving nonogram puzzle</h4>
+  <p class="authors" lang="en"><strong>G Lee</strong>, ZW Geem</p>
+  <p class="line"><cite lang="en">Mathematics</cite> <span>13(9), 1470</span></p>
+  <div class="actions"><a href="https://doi.org/10.3390/math13091470" target="_blank" rel="noopener noreferrer">DOI</a></div>
+</article>
+
+<article data-year="2025" data-kind="journal">
+  <h4 lang="en">Enhanced Harmony Search Algorithm for Maximum Power Point Tracking Under Partial Shading in PV Systems</h4>
+  <p class="authors" lang="en"><strong>GH Lee</strong>, ZW Geem, J Won</p>
+  <p class="line"><cite lang="en">IEEE Access</cite> <span>13, 51900–51910</span></p>
+  <div class="actions"><a href="https://doi.org/10.1109/ACCESS.2025.3552805" target="_blank" rel="noopener noreferrer">DOI</a></div>
+</article>
+
+<article data-year="2025" data-kind="conference">
+  <h4 lang="en">Harmony Search-Assisted Perturb-and-Observe MPPT Algorithm for PV Systems</h4>
+  <p class="authors" lang="en"><strong>GH Lee</strong>, S Choi, ZW Geem, J Won</p>
+  <p class="line"><cite lang="en">The 26th European Conference on Power Electronics and Applications</cite></p>
+  <div class="actions"><a href="https://epe2025.com/wp-content/uploads/ProgrammeEPE25-session.pdf#page=6" target="_blank" rel="noopener noreferrer">EPE</a></div>
+</article>
+
+<article data-year="2022" data-kind="journal">
+  <h4 lang="ko">변수값 범위의 축소를 고려한 하모니 서치 알고리즘</h4>
+  <p class="translation" lang="en">Harmony Search Algorithm with Reduction of Variable Value Range</p>
+  <p class="authors" lang="ko"><strong>이건희</strong>, 김종우</p>
+  <p class="line"><cite lang="ko">한국지능시스템학회 논문지</cite> <span>32(2), 101–109</span></p>
+  <div class="actions"><a href="https://m.riss.kr/search/detail/DetailView.do?control_no=bed09dfd60914da94884a65323211ff0&amp;p_mat_type=1a0202e37d52c72d" target="_blank" rel="noopener noreferrer">RISS</a></div>
+</article>
+
+<article data-year="2022" data-kind="journal">
+  <h4 lang="ko">하모니 서치 알고리즘의 피치 조정 연산자 개선 연구</h4>
+  <p class="translation" lang="en">Improvement of Pitch Adjustment Operator in Harmony Search Algorithm</p>
+  <p class="authors" lang="ko"><strong>이건희</strong>, 김종우</p>
+  <p class="line"><cite lang="ko">한국지능시스템학회 논문지</cite> <span>32(4), 340–345</span></p>
+  <div class="actions"><a href="https://doi.org/10.5391/JKIIS.2022.32.4.340" target="_blank" rel="noopener noreferrer">DOI</a></div>
+</article>
+
+<article data-year="2022" data-kind="journal">
+  <h4 lang="en">HS-Solver: Spreadsheet based harmony search algorithm solver for various optimization problems</h4>
+  <p class="authors" lang="en"><strong>GH Lee</strong>, A Sadollah, SH Park, ZW Geem</p>
+  <p class="line"><cite lang="en">SoftwareX</cite> <span>20, 101262</span></p>
+  <div class="actions"><a href="https://doi.org/10.1016/j.softx.2022.101262" target="_blank" rel="noopener noreferrer">DOI</a></div>
+</article>
+
+<article data-year="2022" data-kind="journal">
+  <h4 lang="ko">다양한 가중치 최적화기법이 결합된 머신러닝 모형을 이용한 태양광 발전량의 예측</h4>
+  <p class="translation" lang="en">Prediction of Photovoltaic Generation Using Machine Learning Models with Various Weight Optimization Techniques</p>
+  <p class="authors" lang="ko">조영탁, <strong>이건희</strong>, 홍준희, 김종우</p>
+  <p class="line"><cite lang="ko">한국지능시스템학회 논문지</cite> <span>32(1), 1–6</span></p>
+  <div class="actions"><a href="https://doi.org/10.5391/JKIIS.2022.32.1.1" target="_blank" rel="noopener noreferrer">DOI</a></div>
+</article>
+
+<article data-year="2022" data-kind="conference">
+  <h4 lang="ko">분산형 직류 나노그리드에서의 근접 연결형 에너지 라우터 동작</h4>
+  <p class="translation" lang="en">Operation of a Proximity-Coupled Energy Router in a Distributed DC Nanogrid</p>
+  <p class="authors" lang="ko">최승호, <strong>이건희</strong>, 박상영, 신동휘, 홍준희</p>
+  <p class="line"><cite lang="ko">대한전기학회 학술대회 논문집</cite> <span>1336–1337</span></p>
+  <div class="actions"><a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11145668" target="_blank" rel="noopener noreferrer">DBpia</a></div>
+</article>
+
+<article data-year="2022" data-kind="conference">
+  <h4 lang="ko">400W 태양광 패널 8 직렬 스트링 회로에서 성능상태회로가 장착된 적응형 전력변환기의 실증 실험</h4>
+  <p class="translation" lang="en">Field Testing of Adaptive Power Converters with State-of-Health Circuits in a Series String of Eight 400 W Photovoltaic Panels</p>
+  <p class="authors" lang="ko">최승호, <strong>이건희</strong>, 박상영, 신동휘, 홍준희</p>
+  <p class="line"><cite lang="ko">대한전기학회 학술대회 논문집</cite> <span>1334–1335</span></p>
+  <div class="actions"><a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11145667" target="_blank" rel="noopener noreferrer">DBpia</a></div>
+</article>
+
+<article data-year="2022" data-kind="conference">
+  <h4 lang="ko">가정용 태양광 패널의 최적설계</h4>
+  <p class="translation" lang="en">Optimal Design of Residential Photovoltaic Panels</p>
+  <p class="authors" lang="ko">김종우, 조영탁, <strong>이건희</strong>, 안소현, 홍준희</p>
+  <p class="line"><cite lang="ko">대한전기학회 학술대회 논문집</cite> <span>1404</span></p>
+  <div class="actions"><a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11145701" target="_blank" rel="noopener noreferrer">DBpia</a></div>
+</article>
+
+<article data-year="2021" data-kind="journal">
+  <h4 lang="ko">하모니 서치를 이용한 노노그램 퍼즐풀이</h4>
+  <p class="translation" lang="en">Solving Nonogram Puzzles with Harmony Search</p>
+  <p class="authors" lang="ko"><strong>이건희</strong>, 김종우</p>
+  <p class="line"><cite lang="ko">한국지능시스템학회 논문지</cite> <span>31(5), 422–428</span></p>
+  <div class="actions"><a href="https://doi.org/10.5391/JKIIS.2021.31.5.422" target="_blank" rel="noopener noreferrer">DOI</a></div>
+</article>
+   </div>
+   <div id="empty" hidden><p data-en="No publications match your filters.">검색 조건에 맞는 논문이 없습니다.</p><button id="reset" data-en="Clear filters">검색 조건 초기화</button></div>
+  </section>
+  <section id="software">
+   <h2 data-en="Research software">연구 소프트웨어</h2>
+   <div class="tool">
+    <h3>Excel-HSL</h3>
+    <p data-en="A language for describing optimization problems in Excel and solving them with Harmony Search.">Excel에서 최적화 문제를 기술하고 하모니 서치로 해를 구할 수 있는 언어입니다.</p>
+    <div class="actions"><a href="https://github.com/ghlee490/Excel-HSL" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://doi.org/10.1016/j.softx.2026.102679" target="_blank" rel="noopener noreferrer" data-en="Paper">관련 논문</a></div>
+   </div>
+   <div class="tool">
+    <h3>HS-Solver</h3>
+    <p data-en="An Excel add-in that uses Harmony Search to solve linear and nonlinear optimization problems in spreadsheets.">스프레드시트에 입력한 선형·비선형 최적화 문제를 하모니 서치로 푸는 Excel 추가 기능입니다.</p>
+    <div class="actions"><a href="https://doi.org/10.1016/j.softx.2022.101262" target="_blank" rel="noopener noreferrer" data-en="Paper">관련 논문</a></div>
+   </div>
+  </section>
+ </div>
+</main>
+<footer class="wrap"><span>© Geonhee Lee</span><a href="#top"><span data-en="Back to top">맨 위로</span><svg class="icon"><use href="#up"/></svg></a></footer>
+<dialog><h3 data-en="Citation">인용 정보</h3><textarea readonly rows="7" aria-label="Citation"></textarea><div><button id="close" data-en="Close">닫기</button><button id="copytext" data-en="Copy">복사</button></div></dialog>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement, articles=$$('#papers article'), tabs=$$('.tabs button');
+const icon=name=>'<svg class="icon" aria-hidden="true"><use href="#'+name+'"/></svg>';
+const getPref=k=>{try{return localStorage.getItem('geonhee.'+k)}catch{return null}};
+const savePref=(k,v)=>{try{localStorage.setItem('geonhee.'+k,v)}catch{}};
+let english=(new URLSearchParams(location.search).get('lang')||getPref('lang'))==='en';
+let dark=getPref('theme')==='dark', category='all', asc=false;
+const tr=(ko,en)=>english?en:ko;
+const years=[...new Set(articles.map(a=>a.dataset.year))].sort((a,b)=>b-a);
+for(const year of years) $('#year').add(new Option(year,year));
+const biling=$$('[data-en]');
+for(const element of biling)element.dataset.ko=element.textContent;
+for(const a of $$('.actions a'))a.insertAdjacentHTML('beforeend',icon('ext'));
+const clean=s=>s.toLowerCase().normalize('NFKC').replace(/[^\p{L}\p{N}]+/gu,'');
+for(const paper of articles){
+ const link=paper.querySelector('a');
+ const field=s=>paper.querySelector(s).textContent.trim();
+ const authors=field('.authors');
+ const details=field('.line');
+ const original=field('h4');
+ const cite=authors+' ('+paper.dataset.year+'). '+original+'. '+details+'. '+link.href;
+ const aliases=paper.querySelector('h4').lang==='ko'?(paper.dataset.kind==='journal'?'Journal of Korean Institute of Intelligent Systems JKIIS':'KIEE'):'';
+ paper.searchIndex=clean(cite+' '+(paper.querySelector('.translation')?.textContent||'')+' '+aliases+' Geonhee Lee 이건희 '+(original.toLowerCase().includes('harmony search')?'하모니 서치':''));
+ const btn=document.createElement('button');
+ btn.className='cite';
+ btn.innerHTML=icon('copy')+'<span></span>';
+ btn.onclick=()=>{const dlg=$('dialog');$('textarea').value=cite;$('#copytext').textContent=tr('복사','Copy');dlg.showModal();$('textarea').select()};
+ paper.querySelector('.actions').append(btn);
+}
+$('#close').onclick=()=>$('dialog').close();
+$('#copytext').onclick=async()=>{
+ const area=$('textarea');area.select();
+ try{await navigator.clipboard.writeText(area.value)}
+ catch{if(!document.execCommand('copy')){$('#copytext').textContent=tr('선택한 내용을 직접 복사해 주세요','Copy the selected text manually');return}}
+ $('#copytext').textContent=tr('복사됨','Copied');
+};
+function render(){
+ const term=clean($('#query').value),year=$('#year').value;
+ const matching=articles.filter(p=>(!year||p.dataset.year===year)&&p.searchIndex.includes(term));
+ for(const tab of tabs){
+  const kind=tab.dataset.kind;
+  tab.setAttribute('aria-pressed',kind===category);
+  tab.querySelector('small').textContent=matching.filter(a=>kind==='all'||a.dataset.kind===kind).length;
+ }
+ const visible=matching.filter(a=>category==='all'||a.dataset.kind===category);
+ $('#order').classList.toggle('asc',asc);
+ $('#order span').textContent=asc?tr('과거순','Oldest'):tr('최신순','Newest');
+ $('#order').title=asc?tr('최신순으로 정렬','Show newest first'):tr('과거순으로 정렬','Show oldest first');
+ const list=$('#papers');list.replaceChildren();
+ for(const y of asc?[...years].reverse():years){
+  const group=visible.filter(p=>p.dataset.year===y);
+  if(!group.length)continue;
+  const block=document.createElement('div');
+  block.className='yearblock';
+  const head=document.createElement('h3');head.textContent=y;
+  const records=document.createElement('div');records.append(...group);
+  block.append(head,records);list.append(block);
+ }
+ $('#status').textContent=tr('논문 '+visible.length+'건',visible.length+' publications');
+ $('#empty').hidden=visible.length!==0;
+}
+function theme(){
+ root.classList.toggle('dark',dark);
+ $('#theme').innerHTML=icon(dark?'sun':'moon');
+ $('#theme').title=dark?tr('라이트 모드','Light mode'):tr('다크 모드','Dark mode');
+ $('#theme').setAttribute('aria-label',$('#theme').title);
+ draw();
+}
+function language(){
+ root.lang=tr('ko','en');
+ document.title=tr('이건희 | Geonhee Lee · 가천대학교 스마트시티학과','Geonhee Lee | Department of Smart City, Gachon University');
+ $('#ko').setAttribute('aria-pressed',!english);$('#en').setAttribute('aria-pressed',english);
+ for(const el of biling){
+  if(el.tagName==='A'&&el.querySelector('svg'))el.firstChild.nodeValue=el.dataset[root.lang];
+  else el.textContent=el.dataset[root.lang];
+ }
+ $('#query').placeholder=tr('논문 검색','Search');
+ $('#query').setAttribute('aria-label',tr('제목, 저자, 학술지, DOI 검색','Search by title, author, venue or DOI'));
+ $('#year').setAttribute('aria-label',tr('발행 연도','Publication year'));
+ for(const paper of articles){
+  const text=paper.querySelector('h4').textContent;
+  const a=paper.querySelector('a'),btn=paper.querySelector('button');
+  a.setAttribute('aria-label',a.textContent+' – '+text);
+  btn.querySelector('span').textContent=tr('인용','Cite');
+  btn.setAttribute('aria-label',tr('인용','Cite')+' – '+text);
+ }
+ theme();render();
+}
+$('#theme').onclick=()=>{dark=!dark;savePref('theme',dark?'dark':'light');theme()};
+for(const lang of ['ko','en'])$('#'+lang).onclick=()=>{
+ english=lang==='en';savePref('lang',lang);language();
+ try{const u=new URL(location.href);u.searchParams.set('lang',lang);history.replaceState(null,'',u)}catch{}
+};
+for(const tab of tabs)tab.onclick=()=>{category=tab.dataset.kind;render()};
+$('#query').oninput=render;$('#year').onchange=render;
+$('#order').onclick=()=>{asc=!asc;render()};
+$('#reset').onclick=()=>{category='all';$('#query').value=$('#year').value='';asc=false;render();$('#query').focus()};
+$('#printProfile').onclick=()=>window.print();
+const links=$$('nav a');
+function highlight(){
+ let selected=links[0];
+ for(const a of links)if($(a.hash).getBoundingClientRect().top<=145)selected=a;
+ if(window.scrollY+innerHeight>=root.scrollHeight-3)selected=links[2];
+ for(const a of links){a.classList.toggle('active',a===selected);if(a===selected)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}
+}
+addEventListener('scroll',highlight,{passive:true});addEventListener('resize',highlight);
+function draw(){
+ // Orthographic mesh of a two-variable objective function.
+ const c=$('canvas'),ctx=c.getContext('2d');ctx.setTransform(4,0,0,4,0,0);
+ ctx.clearRect(0,0,250,200);
+ const bg=ctx.createLinearGradient(0,0,245,200);
+ bg.addColorStop(0,dark?'#1a314e':'#f3f8ff');bg.addColorStop(1,dark?'#14263b':'#e1edfb');
+ ctx.fillStyle=bg;ctx.fillRect(0,0,250,200);
+ ctx.fillStyle=dark?'#b5d9ff30':'#5079b536';
+ for(let i=6;i<250;i+=10)for(let j=6;j<200;j+=10)ctx.fillRect(i,j,.9,.9);
+ const f=(x,y)=>102*Math.exp(-((x-.33)**2*4.9+(y+.24)**2*6.0))+50*Math.exp(-((x+.65)**2*6+(y+.02)**2*8))-24*Math.exp(-((x+.1)**2*9+(y-.53)**2*12))+5*Math.sin(4*x+3*y);
+ const point=(x,y)=>[125+94*x-46*y,122+19*x+48*y-.93*f(x,y)];
+ const count=42;
+ for(let j=0;j<count;j++){
+  const y=-1+2*j/count;
+  for(let i=0;i<count;i++){
+   const x=-1+2*i/count,d=2/count;
+   const pts=[point(x,y),point(x+d,y),point(x+d,y+d),point(x,y+d)];
+   const t=Math.max(0,Math.min(1,.42+(f(x,y+d)-f(x,y))*.056-(f(x+d,y)-f(x,y))*.016+f(x,y)/310));
+   ctx.beginPath();for(const p of pts)ctx.lineTo(...p);ctx.closePath();
+   ctx.fillStyle=dark?'hsl(212,53%,'+(18+21*t)+'%)':'hsl(213,80%,'+(75+23*t)+'%)';
+   ctx.fill();ctx.lineWidth=.48;
+   ctx.strokeStyle=dark?'#77b6ff':'#2261ad';ctx.stroke();
+  }
+ }
+ const points=[[-.38,.63],[-.18,.46],[.01,.4],[.13,.21],[.15,.08],[.29,-.04],[.33,-.24]].map(p=>point(...p));
+ ctx.beginPath();for(const p of points)ctx.lineTo(...p);
+ ctx.strokeStyle=dark?'#ffcb72':'#16335f';ctx.lineWidth=1.25;ctx.stroke();
+ points.forEach(([x,y],i)=>{ctx.beginPath();ctx.arc(x,y,i===6?4.5:2.6,0,Math.PI*2);ctx.fillStyle=i===6?'#ec8631':dark?'#ffcb72':'#153660';ctx.fill();ctx.strokeStyle=dark?'#173655':'#fff';ctx.lineWidth=1.1;ctx.stroke()});
+}
+language();highlight();
+
+</script>
+</body>
+</html>
